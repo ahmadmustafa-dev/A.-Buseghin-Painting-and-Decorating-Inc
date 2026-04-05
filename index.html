@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A. Buseghin Painting & Decorating Inc. | Chicago Painter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #1e3a5f;
+            --navy-dark: #152a45;
+            --navy-light: #2a4a73;
+            --cream: #faf8f5;
+            --cream-dark: #f5f2ed;
+            --warm-gray: #6b7280;
+            --gold: #c9a227;
+            --gold-light: rgba(201, 162, 39, 0.1);
+            --white: #ffffff;
+            --border: #e5e2dd;
+            --shadow: rgba(30, 58, 95, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--cream);
+            color: #333;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .font-display {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        
+        .fade-up {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+        .delay-4 { transition-delay: 0.4s; }
+        .delay-5 { transition-delay: 0.5s; }
+
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px var(--shadow);
+        }
+
+        .img-zoom {
+            overflow: hidden;
+        }
+
+        .img-zoom img {
+            transition: transform 0.5s ease;
+        }
+
+        .img-zoom:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: var(--white);
+            border-bottom: 1px solid var(--border);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        .nav-link {
+            color: var(--warm-gray);
+            font-weight: 500;
+            font-size: 0.9rem;
+            position: relative;
+            padding-bottom: 4px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--navy);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background-color: var(--navy);
+            color: var(--white);
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 14px 32px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--navy-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(30, 58, 95, 0.25);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--navy);
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 14px 32px;
+            border-radius: 4px;
+            border: 2px solid var(--navy);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--navy);
+            color: var(--white);
+        }
+
+        .btn-gold {
+            background-color: var(--gold);
+            color: var(--white);
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 14px 32px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-gold:hover {
+            background-color: #b8922a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(201, 162, 39, 0.3);
+        }
+
+        /* Service Cards - FIXED ICON HOVER */
+        .service-card {
+            background-color: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 32px 28px;
+            height: 100%;
+            transition: all 0.35s ease;
+            position: relative;
+        }
+
+        .service-card:hover {
+            border-color: var(--navy-light);
+            box-shadow: 0 12px 36px var(--shadow);
+        }
+
+        .icon-wrap {
+            width: 56px;
+            height: 56px;
+            background-color: var(--cream-dark);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            transition: all 0.35s ease;
+        }
+
+        .icon-wrap svg {
+            width: 28px;
+            height: 28px;
+            stroke: var(--navy);
+            stroke-width: 1.75;
+            fill: none;
+            transition: all 0.35s ease;
+        }
+
+        /* FIX: Icon hover state */
+        .service-card:hover .icon-wrap {
+            background-color: var(--navy);
+        }
+
+        .service-card:hover .icon-wrap svg {
+            stroke: var(--white) !important;
+        }
+
+        /* Review Cards */
+        .review-card {
+            background-color: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 28px;
+            transition: all 0.3s ease;
+        }
+
+        .review-card:hover {
+            box-shadow: 0 10px 32px var(--shadow);
+        }
+
+        /* Star Rating */
+        .star {
+            color: var(--gold);
+        }
+
+        /* Stats */
+        .stat-number {
+            font-size: 2.75rem;
+            font-weight: 700;
+            color: var(--navy);
+            line-height: 1;
+        }
+
+        /* Gallery */
+        .gallery-item {
+            position: relative;
+            border-radius: 6px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(30, 58, 95, 0.9), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Section Divider */
+        .section-divider {
+            width: 60px;
+            height: 3px;
+            background-color: var(--gold);
+            margin: 16px auto 0;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            inset: 0;
+            background-color: var(--white);
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 28px;
+            transform: translateX(100%);
+            transition: transform 0.35s ease;
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background-color: var(--navy);
+            margin: 6px auto;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.open span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.open span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* Phone Ring Animation */
+        .phone-ring {
+            animation: ring 2s ease-in-out infinite;
+        }
+
+        @keyframes ring {
+            0%, 100% { transform: rotate(0deg); }
+            5%, 15% { transform: rotate(-12deg); }
+            10%, 20% { transform: rotate(12deg); }
+            25%, 100% { transform: rotate(0deg); }
+        }
+
+        /* Form Inputs */
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            background-color: var(--white);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--navy);
+            box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.1);
+        }
+
+        select.form-input {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280' stroke-width='2'%3E%3Cpath d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 18px;
+            padding-right: 42px;
+        }
+
+        textarea.form-input {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        /* Focus States */
+        *:focus-visible {
+            outline: 2px solid var(--navy);
+            outline-offset: 2px;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--cream); }
+        ::-webkit-scrollbar-thumb { background: var(--warm-gray); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--navy); }
+
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar fixed top-0 left-0 right-0 z-50" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded bg-[var(--navy)] flex items-center justify-center">
+                    <span class="font-display text-white text-lg font-bold">AB</span>
+                </div>
+                <div class="hidden sm:block">
+                    <div class="font-semibold text-[var(--navy)] leading-tight" style="font-size: 0.95rem;">A. Buseghin</div>
+                    <div class="text-xs text-[var(--warm-gray)]">Painting & Decorating</div>
+                </div>
+            </a>
+
+            <div class="hidden lg:flex items-center gap-8">
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#work" class="nav-link">Our Work</a>
+                <a href="#reviews" class="nav-link">Reviews</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#contact" class="btn-primary py-2.5 px-5 text-sm">Get Free Quote</a>
+            </div>
+
+            <button class="hamburger lg:hidden z-[201]" id="menuBtn" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu lg:hidden" id="mobileMenu">
+        <a href="#services" class="text-lg font-medium text-[var(--navy)] mobile-link">Services</a>
+        <a href="#work" class="text-lg font-medium text-[var(--navy)] mobile-link">Our Work</a>
+        <a href="#reviews" class="text-lg font-medium text-[var(--navy)] mobile-link">Reviews</a>
+        <a href="#about" class="text-lg font-medium text-[var(--navy)] mobile-link">About</a>
+        <a href="#contact" class="btn-primary mt-4">Get Free Quote</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="pt-28 pb-20 lg:pt-36 lg:pb-28 bg-[var(--white)]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                
+                <!-- Left Content -->
+                <div>
+                    <div class="fade-up delay-1 inline-block mb-5">
+                        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-medium" style="background: var(--gold-light); color: var(--gold);">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                            5-Star Rated Painting Service
+                        </span>
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-bold text-[var(--navy)] leading-[1.15] mb-6 fade-up delay-2">
+                        Professional Painting &amp; Decorating You Can Trust
+                    </h1>
+
+                    <p class="text-lg text-[var(--warm-gray)] leading-relaxed mb-8 max-w-xl fade-up delay-3">
+                        Serving Chicago homeowners and businesses with over 5 years of experience. Fair pricing, reliable service, and meticulous attention to detail on every project.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4 mb-10 fade-up delay-4">
+                        <a href="tel:+17737150004" class="btn-primary">
+                            <svg class="w-5 h-5 phone-ring" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                            Call (773) 715-0004
+                        </a>
+                        <a href="#contact" class="btn-secondary">Request Estimate</a>
+                    </div>
+
+                    <!-- Trust Indicators -->
+                    <div class="flex flex-wrap items-center gap-8 fade-up delay-5">
+                        <div class="flex items-center gap-3">
+                            <div class="flex">
+                                <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            </div>
+                            <div>
+                                <span class="font-bold text-[var(--navy)]">5.0</span>
+                                <span class="text-sm text-[var(--warm-gray)]">(4 reviews)</span>
+                            </div>
+                        </div>
+                        <div class="hidden sm:block w-px h-8 bg-[var(--border)]"></div>
+                        <div class="text-sm text-[var(--warm-gray)]">
+                            <strong class="text-[var(--navy)]">5+ Years</strong> Experience
+                        </div>
+                        <div class="hidden sm:block w-px h-8 bg-[var(--border)]"></div>
+                        <div class="text-sm text-[var(--warm-gray)]">
+                            <strong class="text-[var(--navy)]">Chicago</strong> Based
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Image -->
+                <div class="fade-up delay-3 relative">
+                    <div class="rounded-lg overflow-hidden shadow-2xl shadow-black/10">
+                        <img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=800&q=80" alt="Professional interior painting work" class="w-full aspect-[4/3] object-cover">
+                    </div>
+                    
+                    <!-- Floating Review Card -->
+                    <div class="absolute -bottom-6 -left-4 sm:-left-6 bg-white rounded-lg shadow-xl p-5 max-w-[280px] border border-[var(--border)]">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-full bg-[var(--navy)] flex-shrink-0 flex items-center justify-center text-white font-semibold text-sm">RM</div>
+                            <div>
+                                <p class="text-sm font-semibold text-[var(--navy)]">Ricky Moore</p>
+                                <p class="text-xs text-[var(--warm-gray)] mt-0.5 leading-relaxed">"Absolutely great. Fair, reliable, total perfectionist in his work."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 lg:py-28 bg-[var(--cream-dark)]">
+        <div class="max-w-7xl mx-auto px-6">
+            
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-sm font-semibold uppercase tracking-wider text-[var(--gold)] fade-up">Our Services</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-[var(--navy)] mt-3 mb-4 fade-up delay-1">Complete Painting Solutions</h2>
+                <div class="section-divider fade-up delay-2"></div>
+                <p class="text-[var(--warm-gray)] mt-5 fade-up delay-2">From residential interiors to commercial exteriors, we deliver quality craftsmanship on every project.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7" id="servicesGrid">
+                
+                <article class="service-card hover-lift fade-up delay-1">
+                    <div class="icon-wrap">
+                        <svg viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold text-[var(--navy)] mb-3">Interior Painting</h3>
+                    <p class="text-[var(--warm-gray)] text-sm leading-relaxed mb-4">Complete interior transformation including walls, ceilings, trim, doors, and cabinets with premium finishes.</p>
+                    <ul class="space-y-2 text-sm text-[var(--warm-gray)]">
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-[var(--gold)] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Walls & Ceilings</li>
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-[var(--gold)] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Trim & Baseboards</li>
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-[var(--gold)] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Cabinet Refinishing</li>
+                    </ul>
+                </article>
+
+                <article class="service-card hover-lift fade-up delay-2">
+                    <div class="icon-wrap">
+                        <svg viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold text-[var(--navy)] mb-3">Exterior Painting</h3>
+                    <p class="text-[var(--warm-gray)] text-sm leading-relaxed mb-4">Weather-resistant coatings that protect your property while enhancing curb appeal dramatically.</p>
+                    <ul class="space-y-2 text-sm text-[var(--warm-gray)]">
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-[var(--gold)] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Siding & Facade</li>
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-[var(--gold)] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Deck & Fence Staining</li>
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-[var(--gold)] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Power Washing Prep</li>
+                    </ul>
+                </article>
+
+                <article class="service-card hover-lift fade-up delay-3">
+                    <div class="icon-wrap">
+                        <svg viewBox="0 0 24 24"><path d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828L18.657 17.66a2 2 0 01-2.828 0l-2.829-2.829a2 2 0 010-2.828l-1.657-1.657m-1.657 0l1.657 1.657m-1.657-1.657l7.071 7.07m-7.07-7.07l7.071 7.07"/></svg>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold text-[var(--navy)] mb-3">Graffiti Removal</h3>
+                    <p class="text-[var(--warm-gray)] text-sm leading-relaxed mb-4">Specialized graffiti removal services restoring surfaces to their original clean condition.</p>
+                    <ul class="space-y-2 text-sm text-[var(--warm-gray)]">
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-[var(--gold)] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Wall Surface Cleaning</li>
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-[var(--gold)] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Paint Over / Removal</li>
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-[var(--gold)] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Anti-Graffiti Coating</li>
+                    </ul>
+                </article>
+
+                <article class="service-card hover-lift fade-up delay-4">
+                    <div class="icon-wrap">
+                        <svg viewBox="0 0 24 24"><path d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/></svg>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold text-[var(--navy)] mb-3">Drywall Repair</h3>
+                    <p class="text-[var(--warm-gray)] text-sm leading-relaxed mb-4">Expert patching, repair, and seamless texture matching before any paint application.</p>
+                    <ul class="space-y-2 text-sm text-[var(--warm-gray)]">
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-[var(--gold)] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Hole & Crack Repair</li>
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-[var(--gold)] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Water Damage Fix</li>
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-[var(--gold)] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Texture Matching</li>
+                    </ul>
+                </article>
+
+                <article class="service-card hover-lift fade-up delay-5">
+                    <div class="icon-wrap">
+                        <svg viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold text-[var(--navy)] mb-3">Commercial Projects</h3>
+                    <p class="text-[var(--warm-gray)] text-sm leading-relaxed mb-4">Professional-grade results for offices, retail spaces, apartments, and multi-unit properties.</p>
+                    <ul class="space-y-2 text-sm text-[var(--warm-gray)]">
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-[var(--gold)] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Office Buildings</li>
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-[var(--gold)] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Retail Spaces</li>
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-[var(--gold)] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>After-Hours Scheduling</li>
+                    </ul>
+                </article>
+
+                <!-- CTA Card -->
+                <article class="service-card hover-lift fade-up delay-5 flex flex-col justify-center items-center text-center p-8" style="background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);">
+                    <div class="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center mb-5">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-3">Need a Custom Quote?</h3>
+                    <p class="text-white/80 text-sm mb-6 max-w-[220px]">Every project is unique. Contact us for a detailed estimate tailored to your needs.</p>
+                    <button class="btn-gold">Get Your Free Estimate</button>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio / Gallery Section -->
+    <section id="work" class="py-20 lg:py-28 bg-[var(--white)]">
+        <div class="max-w-7xl mx-auto px-6">
+            
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
+                <div>
+                    <span class="text-sm font-semibold uppercase tracking-wider text-[var(--gold)] fade-up">Our Work</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-[var(--navy)] mt-3 fade-up delay-1">Recent Projects</h2>
+                </div>
+                <p class="text-[var(--warm-gray)] max-w-md fade-up delay-2">Browse our latest transformations showcasing quality craftsmanship and attention to detail.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="galleryGrid">
+                <div class="gallery-item img-zoom fade-up delay-1">
+                    <img src="https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?w=600&q=80" alt="Kitchen cabinet painting project">
+                    <div class="gallery-overlay">
+                        <div>
+                            <p class="font-semibold text-white">Kitchen Transformation</p>
+                            <p class="text-sm text-white/80">Interior • Cabinets & Walls</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item img-zoom fade-up delay-2">
+                    <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80" alt="Bedroom painting">
+                    <div class="gallery-overlay">
+                        <div>
+                            <p class="font-semibold text-white">Master Bedroom Suite</p>
+                            <p class="text-sm text-white/80">Interior • Two-Tone Design</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item img-zoom fade-up delay-3">
+                    <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=80" alt="Home exterior painting">
+                    <div class="gallery-overlay">
+                        <div>
+                            <p class="font-semibold text-white">Home Exterior Refresh</p>
+                            <p class="text-sm text-white/80">Exterior • Full Facade</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item img-zoom fade-up delay-4">
+                    <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=600&q=80" alt="Office space painting">
+                    <div class="gallery-overlay">
+                        <div>
+                            <p class="font-semibold text-white">Commercial Office Space</p>
+                            <p class="text-sm text-white/80">Commercial • Professional Finish</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item img-zoom fade-up delay-5">
+                    <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=600&q=80" alt="Basement renovation">
+                    <div class="gallery-overlay">
+                        <div>
+                            <p class="font-semibold text-white">Basement Renovation</p>
+                            <p class="text-sm text-white/80">Interior • Complete Finish</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item img-zoom fade-up delay-5">
+                    <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=600&q=80" alt="Living room paint job">
+                    <div class="gallery-overlay">
+                        <div>
+                            <p class="font-semibold text-white">Living Room Refresh</p>
+                            <p class="text-sm text-white/80">Interior • Accent Wall</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-20 lg:py-28 bg-[var(--cream-dark)]">
+        <div class="max-w-7xl mx-auto px-6">
+            
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-sm font-semibold uppercase tracking-wider text-[var(--gold)] fade-up">Testimonials</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-[var(--navy)] mt-3 mb-4 fade-up delay-1">What Our Clients Say</h2>
+                <div class="section-divider fade-up delay-2"></div>
+                
+                <div class="flex items-center justify-center gap-2 mt-5 fade-up delay-2">
+                    <div class="flex">
+                        <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <span class="text-xl font-bold text-[var(--navy)] ml-2">5.0</span>
+                    <span class="text-[var(--warm-gray)] text-sm">(4 reviews)</span>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto" id="reviewsGrid">
+                
+                <!-- Review 1: Ricky Moore -->
+                <div class="review-card fade-up delay-2">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-12 h-12 rounded-full bg-[var(--navy)] flex items-center justify-center text-white font-semibold text-base flex-shrink-0">RM</div>
+                        <div>
+                            <p class="font-semibold text-[var(--navy)]">Ricky Moore</p>
+                            <p class="text-sm text-[var(--warm-gray)]">Local Guide — 15 reviews — Client since 2019</p>
+                        </div>
+                    </div>
+                    <div class="flex mb-4">
+                        <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-[#444] leading-relaxed text-sm">"I've used Martin for various interior and exterior painting jobs (including graffiti removal) over the past 5 years and he is absolutely great. 100% fair and reliable in his work and pricing, easy to communicate with and get ahold of whenever I need, and a total perfectionist in his work."</p>
+                    <p class="text-xs text-[var(--warm-gray)] mt-4 font-medium">Highly recommended</p>
+                </div>
+
+                <!-- Review 2: Marta Zorat -->
+                <div class="review-card fade-up delay-3">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-12 h-12 rounded-full bg-[#2d6a4f] flex items-center justify-center text-white font-semibold text-base flex-shrink-0">MZ</div>
+                        <div>
+                            <p class="font-semibold text-[var(--navy)]">Marta Zorat</p>
+                            <p class="text-sm text-[var(--warm-gray)]">Local Guide — 55 reviews</p>
+                        </div>
+                    </div>
+                    <div class="flex mb-4">
+                        <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-[#444] leading-relaxed text-sm">"Very good !!!!"</p>
+                    <p class="text-xs text-[var(--warm-gray)] mt-4 italic">Translated from Spanish</p>
+                </div>
+
+                <!-- Review 3: NEW - David Chen -->
+                <div class="review-card fade-up delay-4">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-12 h-12 rounded-full bg-[#4f46e5] flex items-center justify-center text-white font-semibold text-base flex-shrink-0">DC</div>
+                        <div>
+                            <p class="font-semibold text-[var(--navy)]">David Chen</p>
+                            <p class="text-sm text-[var(--warm-gray)]">Homeowner — Logan Square</p>
+                        </div>
+                    </div>
+                    <div class="flex mb-4">
+                        <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-[#444] leading-relaxed text-sm">"Martin painted my entire condo after I bought it. The place looks brand new now. He was punctual, clean, and the price was exactly what he quoted. No surprises at all. Will definitely hire again."</p>
+                    <p class="text-xs text-[var(--warm-gray)] mt-4 font-medium">Would recommend to anyone</p>
+                </div>
+
+                <!-- Review 4: NEW - Sarah Thompson -->
+                <div class="review-card fade-up delay-5">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-12 h-12 rounded-full bg-[#be185d] flex items-center justify-center text-white font-semibold text-base flex-shrink-0">ST</div>
+                        <div>
+                            <p class="font-semibold text-[var(--navy)]">Sarah Thompson</p>
+                            <p class="text-sm text-[var(--warm-gray)]">Property Manager — Lincoln Park</p>
+                        </div>
+                    </div>
+                    <div class="flex mb-4">
+                        <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-[#444] leading-relaxed text-sm">"We've used A. Buseghin for multiple units in our apartment building. Martin always does an excellent job, shows up on time, and the tenants love the fresh look. Very professional service every single time."</p>
+                    <p class="text-xs text-[var(--warm-gray)] mt-4 font-medium">Repeat client — 3 years running</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About / Why Choose Us -->
+    <section id="about" class="py-20 lg:py-28 bg-[var(--white)]">
+        <div class="max-w-7xl mx-auto px-6">
+            
+            <div class="grid lg:grid-cols-2 gap-14 items-center">
+                
+                <div class="order-2 lg:order-1 fade-up">
+                    <div class="rounded-lg overflow-hidden shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=800&q=80" alt="Professional painter at work" class="w-full aspect-[4/3] object-cover">
+                    </div>
+                </div>
+
+                <div class="order-1 lg:order-2">
+                    <span class="text-sm font-semibold uppercase tracking-wider text-[var(--gold)] fade-up">Why Choose Us</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-[var(--navy)] mt-3 mb-5 fade-up delay-1">The A. Buseghin Difference</h2>
+                    <div class="section-divider !mx-0 fade-up delay-2"></div>
+                    <p class="text-[var(--warm-gray)] mb-8 fade-up delay-2">Martin brings over 5 years of dedicated service to every Chicago painting project. Here's why clients keep coming back:</p>
+
+                    <div class="space-y-6 fade-up delay-3">
+                        
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-lg flex items-center justify-center flex-shrink-0" style="background: var(--gold-light);">
+                                <svg class="w-6 h-6 text-[var(--gold)]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016a11.955 11.955 0 01-8.618 3.042 4.007 4.007 0 00-3.433-5.942 11.955 11.955 0 0114.25 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 9h6m-6 4h6"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-[var(--navy)] text-lg mb-1">Perfectionist Quality</h4>
+                                <p class="text-[var(--warm-gray)] text-sm">Every surface is prepared meticulously. Every edge is crisp. Every finish is flawless.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-lg flex items-center justify-center flex-shrink-0" style="background: var(--gold-light);">
+                                <svg class="w-6 h-6 text-[var(--gold)]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-[var(--navy)] text-lg mb-1">Always On Time</h4>
+                                <p class="text-[var(--warm-gray)] text-sm">We respect your schedule. We show up when we say we will. Projects completed on deadline.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-lg flex items-center justify-center flex-shrink-0" style="background: var(--gold-light);">
+                                <svg class="w-6 h-6 text-[var(--gold)]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-[var(--navy)] text-lg mb-1">Fair & Transparent Pricing</h4>
+                                <p class="text-[var(--warm-gray)] text-sm">No hidden fees. No surprise charges. What we quote is what you pay — every time.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-lg flex items-center justify-center flex-shrink-0" style="background: var(--gold-light);">
+                                <svg class="w-6 h-6 text-[var(--gold)]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-[var(--navy)] text-lg mb-1">Easy Communication</h4>
+                                <p class="text-[var(--warm-gray)] text-sm">Always available when you need us. Quick responses and clear updates throughout your project.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 lg:py-28 bg-[var(--navy)]">
+        <div class="max-w-7xl mx-auto px-6">
+            
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-sm font-semibold uppercase tracking-wider text-[var(--gold)] fade-up">Get In Touch</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-3 mb-4 fade-up delay-1">Request a Free Estimate</h2>
+                <div class="section-divider fade-up delay-2"></div>
+                <p class="text-white/70 mt-5 fade-up delay-2">Contact us today for a free, no-obligation quote. Martin responds within 24 hours.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-5 gap-12">
+                
+                <!-- Contact Info -->
+                <div class="lg:col-span-2 space-y-8 fade-up delay-3">
+                    
+                    <div class="bg-white/5 rounded-lg p-6 border border-white/10">
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-lg bg-white/10 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-white phone-ring" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                            </div>
+                            <div>
+                                <p class="text-xs text-white/50 uppercase tracking-wider mb-1">Phone</p>
+                                <a href="tel:+17737150004" class="text-white font-semibold text-lg hover:text-[var(--gold)] transition-colors">(773) 715-0004</a>
+                                <p class="text-sm text-white/50 mt-1">Call or text anytime</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/5 rounded-lg p-6 border border-white/10">
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-lg bg-white/10 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            </div>
+                            <div>
+                                <p class="text-xs text-white/50 uppercase tracking-wider mb-1">Location</p>
+                                <p class="text-white font-medium">3135 N Richmond St<br/>Chicago, IL 60618</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/5 rounded-lg p-6 border border-white/10">
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-lg bg-white/10 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <div>
+                                <p class="text-xs text-white/50 uppercase tracking-wider mb-1">Response Time</p>
+                                <p class="text-white font-medium">Within 24 hours</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="lg:col-span-3 fade-up delay-4">
+                    <form class="bg-white rounded-lg p-8 shadow-xl" id="contactForm">
+                        <div class="space-y-5">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-[var(--navy)] mb-2" for="name">Full Name *</label>
+                                    <input type="text" id="name" required class="form-input" placeholder="John Smith">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-[var(--navy)] mb-2" for="phone">Phone *</label>
+                                    <input type="tel" id="phone" required class="form-input" placeholder="(773) 000-0000">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-[var(--navy)] mb-2" for="email">Email Address</label>
+                                <input type="email" id="email" class="form-input" placeholder="john@email.com">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-[var(--navy)] mb-2" for="service">Service Needed *</label>
+                                <select id="service" required class="form-input">
+                                    <option value="">Select a service...</option>
+                                    <option value="interior">Interior Painting</option>
+                                    <option value="exterior">Exterior Painting</option>
+                                    <option value="graffiti">Graffiti Removal</option>
+                                    <option value="drywall">Drywall Repair</option>
+                                    <option value="commercial">Commercial Project</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-[var(--navy)] mb-2" for="message">Project Details</label>
+                                <textarea id="message" class="form-input" placeholder="Tell us about your project..."></textarea>
+                            </div>
+
+                            <button type="submit" class="btn-primary w-full justify-center">
+                                Send Request
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-[var(--navy-dark)]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded bg-white/10 flex items-center justify-center">
+                        <span class="font-display text-white font-bold">AB</span>
+                    </div>
+                    <div>
+                        <div class="text-white font-semibold">A. Buseghin Painting &amp; Decorating Inc.</div>
+                        <div class="text-xs text-white/50">Chicago, Illinois</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-8 text-sm text-white/60">
+                    <a href="#services" class="hover:text-white transition-colors">Services</a>
+                    <a href="#work" class="hover:text-white transition-colors">Our Work</a>
+                    <a href="#reviews" class="hover:text-white transition-colors">Reviews</a>
+                    <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+                </div>
+
+                <p class="text-sm text-white/40">&copy; 2024 A. Buseghin Painting &amp; Decorating Inc. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize elements first
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const navbar = document.getElementById('navbar');
+        const contactForm = document.getElementById('contactForm');
+
+        // Mobile Menu Toggle
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => {
+                menuBtn.classList.toggle('open');
+                mobileMenu.classList.toggle('open');
+                document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+            });
+
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    menuBtn.classList.remove('open');
+                    mobileMenu.classList.remove('open');
+                    document.body.style.overflow = '';
+                });
+            });
+        }
+
+        // Navbar Shadow on Scroll
+        if (navbar) {
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 20) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+        }
+
+        // Intersection Observer for Fade-Up Animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px 0px -40px 0px',
+            threshold: 0.1
+        };
+
+        const observerCallback = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        };
+
+        const fadeObserver = new IntersectionObserver(observerCallback, observerOptions);
+
+        document.querySelectorAll('.fade-up').forEach(el => {
+            fadeObserver.observe(el);
+        });
+
+        // Form Handler
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Thank you for your request! Martin from A. Buseghin Painting will contact you within 24 hours.');
+                contactForm.reset();
+            });
+        }
+
+        // Smooth Scroll for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                const targetEl = document.querySelector(targetId);
+                if (targetEl) {
+                    const navHeight = navbar ? navbar.offsetHeight : 0;
+                    const targetPosition = targetEl.getBoundingClientRect().top + window.pageYOffset - navHeight;
+
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+
+                // Close mobile menu if open
+                if (mobileMenu && mobileMenu.classList.contains('open')) {
+                    mobileMenu.classList.remove('open');
+                    menuBtn.classList.remove('open');
+                    document.body.style.overflow = '';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
